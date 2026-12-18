@@ -1,18 +1,18 @@
 {
-  "built": "2026-10-16",
-  "toolchain": "PlatformIO Core, version 6.2.0; images merged with esptool 4.5.1 (~/.platformio/packages/tool-esptoolpy)",
-  "status": "ESP32 .app.bin flashed to hardware 2026-10-16: the C2-B5 dome R-Series board (ESP32-D0WD-V3 WROVER) runs it, flashed over WiFi through the board's own Reflash page (http://<board-ip>/firmware). ESP32-S3 images never flashed. Over USB, flash in place per the runbook (spec section 6); take a read_flash dump first.",
+  "built": "2026-12-18",
+  "toolchain": "PlatformIO Core, version 6.2.1; images merged with esptool 4.5.1 (~/.platformio/packages/tool-esptoolpy)",
+  "status": "Flashed to hardware: only the classic ESP32 .app.bin built at f7bd207, on 2026-10-16 (the C2-B5 dome R-Series board, ESP32-D0WD-V3 WROVER, over WiFi through the board's own Reflash page, http://<board-ip>/firmware). No image built from any other commit has been flashed. No ESP32-S3 image has been flashed. No contract (!) command has been recorded on real LEDs with any image. Over USB, flash in place per the runbook (spec section 6); take a read_flash dump first.",
   "flash_via": "DroidNet web UI -> Flash tab (upload file, board on that Booster's USB).",
   "board": "RSeries Logic Engine (Reeltwo WLogicEngine32 / WReactor32-S3)",
   "source_repo": "https://github.com/travisccook/DroidNet-RSeriesLogics",
-  "source_commit": "f7bd207",
+  "source_commit": "1046097",
   "native_commands": [
     "#LEBRI[F|R]<1-255> - RAM-only brightness (library id rseries.cfg.brightness)"
   ],
   "reproducibility": "Not bit-reproducible: scripts/pre_extra.py embeds a build timestamp (FIRMWARE_FILENAME) in every build, so each sha256 identifies this one build, not the source commit. Rebuild with: bash firmware/build-images.sh",
   "artifacts": [
     {
-      "file": "DroidNet-RSeriesLogics-esp32-f7bd207.app.bin",
+      "file": "DroidNet-RSeriesLogics-esp32-1046097.app.bin",
       "role": "RECOMMENDED - classic ESP32, app only",
       "chip": "esp32",
       "mcu": "ESP32 (WROOM)",
@@ -23,11 +23,11 @@
         "flash_address": "0x10000 (auto; do not clear or change it)",
         "note": "RECOMMENDED. Flash tab, auto 0x10000, keeps NVS (display types, WiFi, Marcduino baud and pass-through). At 0x10000 the Booster also blanks otadata at 0xE000, so app0 boots even on a board that was OTA- or SD-updated. Needs the min_spiffs partition table: check it in the read_flash dump first."
       },
-      "size_bytes": 1134784,
-      "sha256": "b724b23cac0bb46827bcc3619bb961a6f5d4495ed8ac00ecf4c144c0109ae264"
+      "size_bytes": 1172288,
+      "sha256": "b0790163e8dbee353b25c20b8e48cd2413cb7096745993d76358382df77130c8"
     },
     {
-      "file": "DroidNet-RSeriesLogics-esp32-f7bd207.merged.bin",
+      "file": "DroidNet-RSeriesLogics-esp32-1046097.merged.bin",
       "role": "RECOVERY ONLY - classic ESP32, full image",
       "chip": "esp32",
       "mcu": "ESP32 (WROOM)",
@@ -38,11 +38,11 @@
         "flash_address": "(leave blank; detected as merged, flashed at 0x0)",
         "note": "RECOVERY ONLY. Bootloader + min_spiffs partition table + boot_app0 + app. Erases NVS (0x9000-0xDFFF is all 0xFF), which resets the display types, WiFi, and Marcduino baud and pass-through."
       },
-      "size_bytes": 1200320,
-      "sha256": "1311947c98f26b394c631482cb6eed0e46c8b02526c93f1186d2688aa8e85cb5"
+      "size_bytes": 1237824,
+      "sha256": "7806a886ef3edeb0709f2fd1fc14027cc99ee107c41c2ee407f7987104b11b85"
     },
     {
-      "file": "DroidNet-RSeriesLogics-esp32s3-f7bd207.app.bin",
+      "file": "DroidNet-RSeriesLogics-esp32s3-1046097.app.bin",
       "role": "RECOMMENDED - ESP32-S3, app only",
       "chip": "esp32s3",
       "mcu": "ESP32-S3 (WReactor32 2023)",
@@ -53,11 +53,11 @@
         "flash_address": "0x10000 (auto; do not clear or change it)",
         "note": "RECOMMENDED. Flash tab, auto 0x10000, keeps NVS (display types, WiFi, Marcduino baud and pass-through). At 0x10000 the Booster also blanks otadata at 0xE000, so app0 boots even on a board that was OTA- or SD-updated. Needs the min_spiffs partition table: check it in the read_flash dump first."
       },
-      "size_bytes": 1038640,
-      "sha256": "9d9892e26f2e3cef4edd8e3114f5dfcf9c70acae5a18941700297bad8f9c643a"
+      "size_bytes": 1075808,
+      "sha256": "978ac2194bff9090979c06838f320de0e17e17d8bdd209b98d1aa7d4c34b0314"
     },
     {
-      "file": "DroidNet-RSeriesLogics-esp32s3-f7bd207.merged.bin",
+      "file": "DroidNet-RSeriesLogics-esp32s3-1046097.merged.bin",
       "role": "RECOVERY ONLY - ESP32-S3, full image",
       "chip": "esp32s3",
       "mcu": "ESP32-S3 (WReactor32 2023)",
@@ -68,8 +68,8 @@
         "flash_address": "(leave blank; detected as merged, flashed at 0x0)",
         "note": "RECOVERY ONLY. Bootloader + min_spiffs partition table + boot_app0 + app. Erases NVS (0x9000-0xDFFF is all 0xFF), which resets the display types, WiFi, and Marcduino baud and pass-through. On an S3, esptool 5.x may also rewrite the header."
       },
-      "size_bytes": 1104176,
-      "sha256": "0913f3ed8fd0df5c02d62575dc47913ff4e5a62cb87d36cb43937976616fd00e"
+      "size_bytes": 1141344,
+      "sha256": "a8724a0f7a760e96138f8c01266aa1607ee30f1c3cbe0dfc6431cf9f8cf1f07d"
     }
   ],
   "dependencies": {
@@ -84,9 +84,6 @@
         "Platform espressif32 @ 5.2.0+sha.8565a82 (required: git+https://github.com/platformio/platform-espressif32.git#v5.2.0)",
         "├── framework-arduinoespressif32 @ 3.20005.220925 (required: platformio/framework-arduinoespressif32 @ ~3.20005.0)",
         "├── tool-esptoolpy @ 1.40201.0 (required: platformio/tool-esptoolpy @ ~1.40201.0)",
-        "├── tool-mkfatfs @ 2.0.1 (required: platformio/tool-mkfatfs @ ~2.0.0)",
-        "├── tool-mklittlefs @ 1.203.210628 (required: platformio/tool-mklittlefs @ ~1.203.0)",
-        "├── tool-mkspiffs @ 2.230.0 (required: platformio/tool-mkspiffs @ ~2.230.0)",
         "└── toolchain-xtensa-esp32 @ 8.4.0+2021r2-patch3 (required: espressif/toolchain-xtensa-esp32 @ 8.4.0+2021r2-patch3)",
         "Libraries",
         "├── ArduinoJson @ 6.21.6 (required: bblanchon/ArduinoJson @ ^6.21.3)",
@@ -144,9 +141,6 @@
         "Platform espressif32 @ 5.2.0+sha.8565a82 (required: git+https://github.com/platformio/platform-espressif32.git#v5.2.0)",
         "├── framework-arduinoespressif32 @ 3.20005.220925 (required: platformio/framework-arduinoespressif32 @ ~3.20005.0)",
         "├── tool-esptoolpy @ 1.40201.0 (required: platformio/tool-esptoolpy @ ~1.40201.0)",
-        "├── tool-mkfatfs @ 2.0.1 (required: platformio/tool-mkfatfs @ ~2.0.0)",
-        "├── tool-mklittlefs @ 1.203.210628 (required: platformio/tool-mklittlefs @ ~1.203.0)",
-        "├── tool-mkspiffs @ 2.230.0 (required: platformio/tool-mkspiffs @ ~2.230.0)",
         "├── toolchain-riscv32-esp @ 8.4.0+2021r2-patch5 (required: espressif/toolchain-riscv32-esp @ 8.4.0+2021r2-patch5)",
         "└── toolchain-xtensa-esp32s3 @ 8.4.0+2021r2-patch3 (required: espressif/toolchain-xtensa-esp32s3 @ 8.4.0+2021r2-patch3)",
         "Libraries",

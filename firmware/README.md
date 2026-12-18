@@ -4,24 +4,24 @@ Ready-to-flash images built by [`build-images.sh`](build-images.sh) from a clean
 named `source_commit` in [`manifest.json`](manifest.json). The manifest also has each file's sha256
 and size, the flash settings, and the dependency versions the build resolved.
 
-> **Flashed to hardware once (2026-10-16):** the classic ESP32 `.app.bin` runs on the C2-B5 dome R-Series board
-> (ESP32-D0WD-V3 WROVER), flashed over WiFi through the board's own Reflash page (`http://<board-ip>/firmware`,
-> or `curl --data-binary @<file>.app.bin -H "Expect:" http://<board-ip>/upload/firmware`; the reply is HTTP 200
-> even on failure, so check the console for `Update Success`). The ESP32-S3 images have never been flashed.
+> **These images (`1046097`, built 2026-12-18) have not been flashed to a board yet.** The one image ever flashed
+> was the classic ESP32 `.app.bin` of `f7bd207`, on 2026-10-16, to the C2-B5 dome R-Series board (ESP32-D0WD-V3
+> WROVER), over WiFi through the board's own Reflash page. Flash these from a terminal with
+> `tools/ota_flash.sh` ("Which file", below). The ESP32-S3 images have never been flashed.
 > Over USB, flash in place per the runbook (spec section 6); take a read_flash dump first.
 
-These images carry the one native command this fork adds, `#LEBRI[F|R]<1-255>` (RAM-only brightness,
+These images carry the logics' own looks (ids 125 to 135), the one native command this fork adds, `#LEBRI[F|R]<1-255>` (RAM-only brightness,
 library id `rseries.cfg.brightness`; see the main [README](../README.md)), and the WDP device
 announce: every 25-30 s the board sends `@WDP1 {"type":"R-Series Logics","fw":"<sha>",...}` to the
-WCB on Serial1, where `<sha>` is `source_commit`. They also carry everything else the fork had
-changed by `f7bd207`: the WiFi connect-else-AP state machine, rendering on core 1, the
-Driveable-Animation Contract layer as it was at v1.2, and the 96-byte Marcduino buffer.
+WCB on Serial1, where `<sha>` is `source_commit`. They also carry everything else the fork has
+changed by `1046097`: the WiFi connect-else-AP state machine, rendering on core 1, the
+Driveable-Animation Contract layer at v1.4, the 96-byte Marcduino buffer, `GET /api/version`, and a failed
+flash answered with HTTP 500.
 
 **What "runs on the board" covers.** The board boots this image and shows its native looks. Nothing
 in this repository records a contract (`!`) command observed on real LEDs, so treat the contract
-layer as untested on hardware. These images predate contract v1.3: the v1.3 source in this tree
-(see [DROIDNET_FORK.md](../DROIDNET_FORK.md)) has been cross-compiled, and no image of it is here
-yet. A new image is built and flashed only after the R1 bench checklist.
+layer as untested on hardware until the R1 bench checklist has been run. The logic looks are
+host-tested and have not been seen on real LEDs either.
 
 `manifest.json`'s `status` line is copied from [`STATUS.txt`](STATUS.txt) when the images are
 built. That file is edited by hand when the facts change, so a rebuild cannot re-stamp an old claim.
