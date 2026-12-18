@@ -6,8 +6,7 @@ and size, the flash settings, and the dependency versions the build resolved.
 
 > **Use at your own risk.** We run this firmware in our own droid, on a classic ESP32 board, but your mileage may vary and
 > there is no warranty. Flash from a terminal with `tools/ota_flash.sh` ("Which file", below). Over USB, take a
-> read_flash dump first, so you can go back. The ESP32-S3 images are not supported yet: their hardware config is
-> unconfirmed.
+> read_flash dump first, so you can go back. **They are for the classic ESP32 board only.**
 
 These images carry the logics' own looks (ids 125 to 135), the one native command this fork adds, `#LEBRI[F|R]<1-255>` (RAM-only brightness,
 library id `rseries.cfg.brightness`; see the main [README](../README.md)), and the WDP device
@@ -24,15 +23,13 @@ built. That file is edited by hand when the facts change, so a rebuild cannot re
 
 ## Which file
 
-The RSeries hardware exists as classic ESP32 (WLogicEngine32) and ESP32-S3 (WReactor32 2023). Flash
-the file for the chip the Booster's **Detect Board Only** reports.
+**Check your board first.** These files are for the classic ESP32 board (WLogicEngine32). The newer WReactor32 2023 has an
+ESP32-S3 and is not supported: don't flash them to it. The Signal Booster's **Detect Board Only** shows which chip you have.
 
 | File (`<sha>` = `source_commit`)                  | Chip     | Use                            |
 | ------------------------------------------------- | -------- | ------------------------------ |
 | `DroidNet-RSeriesLogics-esp32-<sha>.app.bin`      | ESP32    | **RECOMMENDED** — app only     |
 | `DroidNet-RSeriesLogics-esp32-<sha>.merged.bin`   | ESP32    | **RECOVERY ONLY** — full image |
-| `DroidNet-RSeriesLogics-esp32s3-<sha>.app.bin`    | ESP32-S3 | **RECOMMENDED** — app only     |
-| `DroidNet-RSeriesLogics-esp32s3-<sha>.merged.bin` | ESP32-S3 | **RECOVERY ONLY** — full image |
 
 **App only (`.app.bin`) is the one to flash.** Upload it in the DroidNet **Flash** tab and leave the
 address the tab fills in (`0x10000`); do not clear or change it. It keeps NVS: the display types,
@@ -58,7 +55,7 @@ above. PlatformIO's network upload (espota) is not switched on in this firmware:
 **The merged image (`.merged.bin`) is for recovery only.** It writes bootloader, partition table,
 boot_app0 and app from `0x0`, and its NVS region (`0x9000-0xDFFF`) is all `0xFF`, so flashing it
 **erases NVS**: the display types, WiFi, and the Marcduino baud and pass-through are reset. A wrong
-Marcduino baud silently breaks the WCB link. On an S3, esptool 5.x may also rewrite the image header.
+Marcduino baud silently breaks the WCB link.
 
 Never use the Droid-tab remote or batch flash for these images: it never resets otadata.
 
@@ -79,7 +76,7 @@ bash firmware/build-images.sh
 ```
 
 It refuses to run unless the tree is clean outside `firmware/` and `HEAD` contains
-`src/native/NativeBrightness.h`. It clean-builds `wlogicengine32` and `wlogicengine32s3`, merges each
+`src/native/NativeBrightness.h`. It clean-builds `wlogicengine32`, merges the
 image with esptool 4.5.1 `merge_bin` (flash parameters kept as built; bootloader, partitions and
 `boot_app0` offsets and paths read from `pio project metadata`), checks that `app.bin` equals
 `merged.bin[0x10000:]`, that the partition table is `min_spiffs` and that NVS is blank in the merged

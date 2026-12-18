@@ -1,9 +1,9 @@
 {
   "built": "2026-12-18",
   "toolchain": "PlatformIO Core, version 6.2.1; images merged with esptool 4.5.1 (~/.platformio/packages/tool-esptoolpy)",
-  "status": "Use at your own risk: we run this firmware in our own droid, on a classic ESP32 board, but your mileage may vary and there is no warranty. The ESP32-S3 images are not supported yet (hardware config unconfirmed). Over USB, take a read_flash dump first.",
+  "status": "Use at your own risk: we run this firmware in our own droid, on a classic ESP32 board, but your mileage may vary and there is no warranty. For the classic ESP32 board only, not the ESP32-S3 (WReactor32 2023). Over USB, take a read_flash dump first.",
   "flash_via": "DroidNet web UI -> Flash tab (upload file, board on that Booster's USB).",
-  "board": "RSeries Logic Engine (Reeltwo WLogicEngine32 / WReactor32-S3)",
+  "board": "RSeries Logic Engine, classic ESP32 (Reeltwo WLogicEngine32)",
   "source_repo": "https://github.com/travisccook/DroidNet-RSeriesLogics",
   "source_commit": "1046097",
   "native_commands": [
@@ -40,36 +40,6 @@
       },
       "size_bytes": 1237824,
       "sha256": "7806a886ef3edeb0709f2fd1fc14027cc99ee107c41c2ee407f7987104b11b85"
-    },
-    {
-      "file": "DroidNet-RSeriesLogics-esp32s3-1046097.app.bin",
-      "role": "RECOMMENDED - ESP32-S3, app only",
-      "chip": "esp32s3",
-      "mcu": "ESP32-S3 (WReactor32 2023)",
-      "env": "wlogicengine32s3",
-      "droidnet_flash": {
-        "file_type": "esp32",
-        "select_chip": "the chip Detect Board Only reported",
-        "flash_address": "0x10000 (auto; do not clear or change it)",
-        "note": "RECOMMENDED. Flash tab, auto 0x10000, keeps NVS (display types, WiFi, Marcduino baud and pass-through). At 0x10000 the Booster also blanks otadata at 0xE000, so app0 boots even on a board that was OTA- or SD-updated. Needs the min_spiffs partition table: check it in the read_flash dump first."
-      },
-      "size_bytes": 1075808,
-      "sha256": "978ac2194bff9090979c06838f320de0e17e17d8bdd209b98d1aa7d4c34b0314"
-    },
-    {
-      "file": "DroidNet-RSeriesLogics-esp32s3-1046097.merged.bin",
-      "role": "RECOVERY ONLY - ESP32-S3, full image",
-      "chip": "esp32s3",
-      "mcu": "ESP32-S3 (WReactor32 2023)",
-      "env": "wlogicengine32s3",
-      "droidnet_flash": {
-        "file_type": "esp32",
-        "select_chip": "the chip Detect Board Only reported",
-        "flash_address": "(leave blank; detected as merged, flashed at 0x0)",
-        "note": "RECOVERY ONLY. Bootloader + min_spiffs partition table + boot_app0 + app. Erases NVS (0x9000-0xDFFF is all 0xFF), which resets the display types, WiFi, and Marcduino baud and pass-through. On an S3, esptool 5.x may also rewrite the header."
-      },
-      "size_bytes": 1141344,
-      "sha256": "a8724a0f7a760e96138f8c01266aa1607ee30f1c3cbe0dfc6431cf9f8cf1f07d"
     }
   ],
   "dependencies": {
@@ -101,64 +71,6 @@
         "|   |-- Preferences @ 2.0.0 (License: Unknown, Path: ~/.platformio/packages/framework-arduinoespressif32/libraries/Preferences)",
         "|   |-- EEPROM @ 2.0.0 (License: Unknown, Path: ~/.platformio/packages/framework-arduinoespressif32/libraries/EEPROM)",
         "|-- ArduinoJson @ 6.21.6 (License: Unknown, Path: .pio/libdeps/wlogicengine32/ArduinoJson)",
-        "|-- Adafruit NeoPixel @ 1.15.1 (License: Unknown, Path: lib/Adafruit_NeoPixel)",
-        "|-- FastLED @ 3.5.0 (License: MIT, Path: lib/FastLED)",
-        "|   |-- SPI @ 2.0.0 (License: Unknown, Path: ~/.platformio/packages/framework-arduinoespressif32/libraries/SPI)",
-        "|-- Reeltwo @ 23.5.3 (License: Unknown, Path: lib/Reeltwo)",
-        "|   |-- SPI @ 2.0.0 (License: Unknown, Path: ~/.platformio/packages/framework-arduinoespressif32/libraries/SPI)",
-        "|   |-- Wire @ 2.0.0 (License: Unknown, Path: ~/.platformio/packages/framework-arduinoespressif32/libraries/Wire)",
-        "|-- ESP32 Async UDP @ 2.0.0 (License: Unknown, Path: ~/.platformio/packages/framework-arduinoespressif32/libraries/AsyncUDP)",
-        "|-- FFat @ 2.0.0 (License: Unknown, Path: ~/.platformio/packages/framework-arduinoespressif32/libraries/FFat)",
-        "|   |-- FS @ 2.0.0 (License: Unknown, Path: ~/.platformio/packages/framework-arduinoespressif32/libraries/FS)",
-        "|-- FS @ 2.0.0 (License: Unknown, Path: ~/.platformio/packages/framework-arduinoespressif32/libraries/FS)",
-        "|-- SD @ 2.0.0 (License: Unknown, Path: ~/.platformio/packages/framework-arduinoespressif32/libraries/SD)",
-        "|   |-- FS @ 2.0.0 (License: Unknown, Path: ~/.platformio/packages/framework-arduinoespressif32/libraries/FS)",
-        "|   |-- SPI @ 2.0.0 (License: Unknown, Path: ~/.platformio/packages/framework-arduinoespressif32/libraries/SPI)",
-        "|-- SPI @ 2.0.0 (License: Unknown, Path: ~/.platformio/packages/framework-arduinoespressif32/libraries/SPI)",
-        "|-- SPIFFS @ 2.0.0 (License: Unknown, Path: ~/.platformio/packages/framework-arduinoespressif32/libraries/SPIFFS)",
-        "|   |-- FS @ 2.0.0 (License: Unknown, Path: ~/.platformio/packages/framework-arduinoespressif32/libraries/FS)",
-        "|-- ArduinoOTA @ 2.0.0 (License: Unknown, Path: ~/.platformio/packages/framework-arduinoespressif32/libraries/ArduinoOTA)",
-        "|   |-- Update @ 2.0.0 (License: Unknown, Path: ~/.platformio/packages/framework-arduinoespressif32/libraries/Update)",
-        "|   |-- WiFi @ 2.0.0 (License: Unknown, Path: ~/.platformio/packages/framework-arduinoespressif32/libraries/WiFi)",
-        "|   |-- ESPmDNS @ 2.0.0 (License: Unknown, Path: ~/.platformio/packages/framework-arduinoespressif32/libraries/ESPmDNS)",
-        "|   |   |-- WiFi @ 2.0.0 (License: Unknown, Path: ~/.platformio/packages/framework-arduinoespressif32/libraries/WiFi)",
-        "|-- ESPmDNS @ 2.0.0 (License: Unknown, Path: ~/.platformio/packages/framework-arduinoespressif32/libraries/ESPmDNS)",
-        "|   |-- WiFi @ 2.0.0 (License: Unknown, Path: ~/.platformio/packages/framework-arduinoespressif32/libraries/WiFi)",
-        "|-- Preferences @ 2.0.0 (License: Unknown, Path: ~/.platformio/packages/framework-arduinoespressif32/libraries/Preferences)",
-        "|-- Wire @ 2.0.0 (License: Unknown, Path: ~/.platformio/packages/framework-arduinoespressif32/libraries/Wire)",
-        "|-- WiFi @ 2.0.0 (License: Unknown, Path: ~/.platformio/packages/framework-arduinoespressif32/libraries/WiFi)",
-        "|-- EEPROM @ 2.0.0 (License: Unknown, Path: ~/.platformio/packages/framework-arduinoespressif32/libraries/EEPROM)"
-      ]
-    },
-    "wlogicengine32s3": {
-      "platform": "espressif32 @ 5.2.0+sha.8565a82",
-      "framework": "framework-arduinoespressif32 @ 3.20005.220925",
-      "reeltwo_git": "Reeltwo @ 23.5.7+sha.a4e7292 (lib_deps https://github.com/reeltwo/Reeltwo, unpinned)",
-      "arduinojson": "ArduinoJson @ 6.21.6 (lib_deps ^6.21.3)",
-      "reeltwo_linked": "lib/Reeltwo (version=23.5.3): its src/ is first on the include path, so every Reeltwo header the firmware includes comes from it. The lib_deps git copy is also compiled; both appear in dependency_graph.",
-      "pio_pkg_list": [
-        "Resolving wlogicengine32s3 dependencies...",
-        "Platform espressif32 @ 5.2.0+sha.8565a82 (required: git+https://github.com/platformio/platform-espressif32.git#v5.2.0)",
-        "├── framework-arduinoespressif32 @ 3.20005.220925 (required: platformio/framework-arduinoespressif32 @ ~3.20005.0)",
-        "├── tool-esptoolpy @ 1.40201.0 (required: platformio/tool-esptoolpy @ ~1.40201.0)",
-        "├── toolchain-riscv32-esp @ 8.4.0+2021r2-patch5 (required: espressif/toolchain-riscv32-esp @ 8.4.0+2021r2-patch5)",
-        "└── toolchain-xtensa-esp32s3 @ 8.4.0+2021r2-patch3 (required: espressif/toolchain-xtensa-esp32s3 @ 8.4.0+2021r2-patch3)",
-        "Libraries",
-        "├── ArduinoJson @ 6.21.6 (required: bblanchon/ArduinoJson @ ^6.21.3)",
-        "└── Reeltwo @ 23.5.7+sha.a4e7292 (required: git+https://github.com/reeltwo/Reeltwo)"
-      ],
-      "dependency_graph": [
-        "|-- Reeltwo @ 23.5.7+sha.a4e7292 (License: Unknown, URI: git+https://github.com/reeltwo/Reeltwo, Path: .pio/libdeps/wlogicengine32s3/Reeltwo)",
-        "|   |-- SPI @ 2.0.0 (License: Unknown, Path: ~/.platformio/packages/framework-arduinoespressif32/libraries/SPI)",
-        "|   |-- Wire @ 2.0.0 (License: Unknown, Path: ~/.platformio/packages/framework-arduinoespressif32/libraries/Wire)",
-        "|   |-- WiFi @ 2.0.0 (License: Unknown, Path: ~/.platformio/packages/framework-arduinoespressif32/libraries/WiFi)",
-        "|   |-- FS @ 2.0.0 (License: Unknown, Path: ~/.platformio/packages/framework-arduinoespressif32/libraries/FS)",
-        "|   |-- Adafruit NeoPixel @ 1.15.1 (License: Unknown, Path: lib/Adafruit_NeoPixel)",
-        "|   |-- FastLED @ 3.5.0 (License: MIT, Path: lib/FastLED)",
-        "|   |   |-- SPI @ 2.0.0 (License: Unknown, Path: ~/.platformio/packages/framework-arduinoespressif32/libraries/SPI)",
-        "|   |-- Preferences @ 2.0.0 (License: Unknown, Path: ~/.platformio/packages/framework-arduinoespressif32/libraries/Preferences)",
-        "|   |-- EEPROM @ 2.0.0 (License: Unknown, Path: ~/.platformio/packages/framework-arduinoespressif32/libraries/EEPROM)",
-        "|-- ArduinoJson @ 6.21.6 (License: Unknown, Path: .pio/libdeps/wlogicengine32s3/ArduinoJson)",
         "|-- Adafruit NeoPixel @ 1.15.1 (License: Unknown, Path: lib/Adafruit_NeoPixel)",
         "|-- FastLED @ 3.5.0 (License: MIT, Path: lib/FastLED)",
         "|   |-- SPI @ 2.0.0 (License: Unknown, Path: ~/.platformio/packages/framework-arduinoespressif32/libraries/SPI)",

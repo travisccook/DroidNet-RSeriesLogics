@@ -46,7 +46,8 @@ modelled and cross-compiled.
 - This firmware runs in our own droid, on the C2-B5 dome's R-Series board (classic ESP32) since 2026-10-16, flashed
   over WiFi through the board's own Reflash page. The prebuilt images in `firmware/` are `1046097` (2026-12-18).
 - The bench list for the contract layer is `docs/BENCH_R2.md`.
-- The ESP32-S3 build is not supported yet: its hardware config is unconfirmed.
+- Only the classic ESP32 board is supported. The ESP32-S3 env (WReactor32 2023) compiles, but its hardware config is
+  unconfirmed, so no images are offered for it.
 
 What is verified is host-side, by `bash test/host/run.sh` (and by CI, `.github/workflows/host-tests.yml`):
 

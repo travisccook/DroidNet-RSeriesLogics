@@ -59,7 +59,7 @@ own risk. To go back, flash the upstream firmware ([README_UPSTREAM.md](README_U
 
 **On hardware.** The prebuilt images in [`firmware/`](firmware/) are `1046097` (2026-12-18), with the logic looks. The author's droid (C2-B5) has run the earlier classic ESP32 image `f7bd207` since
 2026-10-16, flashed over WiFi through the board's own Reflash page. The bench list for
-the contract layer is [docs/BENCH_R2.md](docs/BENCH_R2.md). The ESP32-S3 build is not supported yet: it compiles, but its hardware config is unconfirmed (see below).
+the contract layer is [docs/BENCH_R2.md](docs/BENCH_R2.md). **This fork supports the classic ESP32 board only.** The newer WReactor32 2023 (ESP32-S3) is not supported, and there are no prebuilt images for it; its build entry is there for developers (see below).
 
 **Testing.** The source on `main` is release R2 (contract v1.4, with the `logic` look), `main` since 2026-11-24,
 plus the logics' own looks (ids 125 to 135): see
@@ -99,7 +99,7 @@ What was actually broken was two things, one hiding under the other:
 `wlogicengine32` was provably unaffected: it linked at exactly the same byte count before and after
 the change. The platform stays on v5.2.0 — no bump, no new toolchain, nothing to re-validate.
 
-**A compile is not a run, and the S3 env is not supported yet.** It is a fork-local
+**A compile is not a run, and the S3 env is not supported.** It is a fork-local
 hand-translation of upstream's `make TARGET=ESP32S3` (upstream has no S3 PlatformIO env at all), and
 it carries at least three hardware-config guesses a green build cannot catch: `ARDUINO_USB_CDC_ON_BOOT`
 is **not** set, so with the board's `ARDUINO_USB_MODE=1` the `Serial` console maps to UART0 rather than
@@ -406,7 +406,7 @@ what makes "it compiles" a claim about the firmware rather than a claim about ou
 installed it is reported as skipped (`REQUIRE_PIO=1` makes that a failure, as CI does).
 
 Firmware (PlatformIO): `pio run` builds both envs — `wlogicengine32` (ESP32; its size is in Status above)
-and `wlogicengine32s3` (ESP32-S3; built for the prebuilt images on 2026-12-18). The S3 env used to be unbuildable; see the
+and `wlogicengine32s3` (ESP32-S3; not supported, for developers only). The S3 env used to be unbuildable; see the
 Status and S3 notes above for what was wrong and for the hardware-config caveats that still apply to it.
 See [README_UPSTREAM.md](README_UPSTREAM.md) for the real build and flashing instructions — they are
 otherwise unchanged.

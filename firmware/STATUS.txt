@@ -1,1 +1,1 @@
-Use at your own risk: we run this firmware in our own droid, on a classic ESP32 board, but your mileage may vary and there is no warranty. The ESP32-S3 images are not supported yet (hardware config unconfirmed). Over USB, take a read_flash dump first.
+Use at your own risk: we run this firmware in our own droid, on a classic ESP32 board, but your mileage may vary and there is no warranty. For the classic ESP32 board only, not the ESP32-S3 (WReactor32 2023). Over USB, take a read_flash dump first.

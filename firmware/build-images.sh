@@ -6,7 +6,7 @@
 #
 #   1. Refuses unless `git status --porcelain` is empty outside firmware/, and unless HEAD
 #      contains src/native/NativeBrightness.h. source_commit = `git rev-parse --short=7 HEAD`.
-#   2. Clean-builds wlogicengine32 and wlogicengine32s3 with `pio run -v`, and keeps each log,
+#   2. Clean-builds wlogicengine32 (classic ESP32, the one supported board) with `pio run -v`, and keeps the log,
 #      `pio project metadata` and `pio pkg list` under .pio/dn-build-images/ (gitignored).
 #   3. Assembles each merged image with esptool 4.5.1 merge_bin, keeping the flash parameters
 #      as built. The bootloader/partitions/boot_app0 paths and offsets come from
@@ -50,7 +50,7 @@ rm -rf "$WORK"
 mkdir -p "$WORK"
 echo "source_commit $SHA; logs in $WORK"
 
-for ENV in wlogicengine32 wlogicengine32s3; do
+for ENV in wlogicengine32; do
   echo "[$ENV] clean build"
   "$PIO" run -e "$ENV" -t clean > "$WORK/$ENV.clean.log" 2>&1
   if ! "$PIO" run -v -e "$ENV" > "$WORK/$ENV.build.log" 2>&1; then
@@ -80,7 +80,6 @@ home = os.path.expanduser("~")
 ENVS = [
     # env, chip, mcu, bootloader offset
     ("wlogicengine32", "esp32", "ESP32 (WROOM)", 0x1000),
-    ("wlogicengine32s3", "esp32s3", "ESP32-S3 (WReactor32 2023)", 0x0),
 ]
 APP_OFFSET = 0x10000
 MIN_SPIFFS = {"nvs": 0x9000, "otadata": 0xE000, "app0": 0x10000, "app1": 0x1F0000, "spiffs": 0x3D0000}
@@ -190,10 +189,9 @@ for env, chip, mcu, boot_offset in ENVS:
         "dependency_graph": dependency_graph(os.path.join(work, env + ".build.log")),
     }
 
-    s3 = chip == "esp32s3"
     artifacts.append({
         "file": os.path.basename(app),
-        "role": f"RECOMMENDED - {'ESP32-S3' if s3 else 'classic ESP32'}, app only",
+        "role": "RECOMMENDED - classic ESP32, app only",
         "chip": chip, "mcu": mcu, "env": env,
         "droidnet_flash": {
             "file_type": "esp32",
@@ -208,7 +206,7 @@ for env, chip, mcu, boot_offset in ENVS:
     })
     artifacts.append({
         "file": os.path.basename(merged),
-        "role": f"RECOVERY ONLY - {'ESP32-S3' if s3 else 'classic ESP32'}, full image",
+        "role": "RECOVERY ONLY - classic ESP32, full image",
         "chip": chip, "mcu": mcu, "env": env,
         "droidnet_flash": {
             "file_type": "esp32",
@@ -216,7 +214,7 @@ for env, chip, mcu, boot_offset in ENVS:
             "flash_address": "(leave blank; detected as merged, flashed at 0x0)",
             "note": ("RECOVERY ONLY. Bootloader + min_spiffs partition table + boot_app0 + app. Erases NVS "
                      "(0x9000-0xDFFF is all 0xFF), which resets the display types, WiFi, and Marcduino baud and "
-                     "pass-through." + (" On an S3, esptool 5.x may also rewrite the header." if s3 else "")),
+                     "pass-through."),
         },
         "size_bytes": len(data_merged), "sha256": sha256(merged),
     })
@@ -230,7 +228,7 @@ manifest = {
     # hand when the facts change (a new image is "not flashed" until someone flashes it).
     "status": " ".join(open(os.path.join(fw, "STATUS.txt")).read().split()),
     "flash_via": "DroidNet web UI -> Flash tab (upload file, board on that Booster's USB).",
-    "board": "RSeries Logic Engine (Reeltwo WLogicEngine32 / WReactor32-S3)",
+    "board": "RSeries Logic Engine, classic ESP32 (Reeltwo WLogicEngine32)",
     "source_repo": "https://github.com/travisccook/DroidNet-RSeriesLogics",
     "source_commit": sha,
     "native_commands": ["#LEBRI[F|R]<1-255> - RAM-only brightness (library id rseries.cfg.brightness)"],
