@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "contract_version": "1.4",
-  "core_sha256": "c62f38f096ff610578dde4d8c0d782f7b7e71525edd688ef87f525f91a280d28",
+  "core_sha256": "fc3806518ec5944adb833fd92b1f79982a0c4eed5d94eed28e1df20f38a2c04d",
   "generator": "test/host/gen_contract_vectors.cpp",
   "constants": {
     "CONTRACT_RELEASE": 2,
