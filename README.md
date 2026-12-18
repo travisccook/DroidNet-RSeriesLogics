@@ -55,9 +55,9 @@ WiFi setup, colour tables). Read that first. This README only covers what the fo
 
 **Work in progress.** This DroidNet build is provided as is, without warranty of any kind. Use it at your own risk. To go back, flash the upstream firmware ([README_UPSTREAM.md](README_UPSTREAM.md)).
 
-**On hardware.** The prebuilt classic ESP32 image in [`firmware/`](firmware/) (`f7bd207`) runs on the author's
-droid (C2-B5) and has since 2026-10-16; it was flashed over WiFi through the board's own Reflash page. That image
-predates contract v1.3. Nothing in this repository records a contract (`!`) command observed on real LEDs, with any
+**On hardware.** The prebuilt images in [`firmware/`](firmware/) are `1046097` (2026-12-18), with the logic looks;
+they have not been flashed yet. The author's droid (C2-B5) has run the earlier classic ESP32 image `f7bd207` since
+2026-10-16, flashed over WiFi through the board's own Reflash page. Nothing in this repository records a contract (`!`) command observed on real LEDs, with any
 image: treat the contract layer as untested on hardware until the R1 bench checklist has been run. The ESP32-S3
 build is not supported yet: it compiles, but its hardware config is unconfirmed (see below).
 

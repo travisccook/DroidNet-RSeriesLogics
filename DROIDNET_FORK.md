@@ -41,8 +41,9 @@ hostile streams and given their rule (2026-11-24, `lighting-r2-vufix`). The quer
 WDP caps `contract.1.4`. The ESP32 image links at 1,140,249 B of flash and 64,972 B of static RAM. Host-tested,
 modelled and cross-compiled; not run on a board.
 
-- The prebuilt classic ESP32 image in `firmware/` (`f7bd207`, 2026-10-16) runs on the C2-B5 dome's R-Series board;
-  it was flashed over WiFi through the board's own Reflash page. That image predates contract v1.3.
+- The prebuilt images in `firmware/` are `1046097` (2026-12-18), not yet flashed. The one image ever flashed, the
+  classic ESP32 `f7bd207`, has run on the C2-B5 dome's R-Series board since 2026-10-16, flashed over WiFi through
+  the board's own Reflash page.
 - Nothing in this repository records a contract (`!`) command observed on real LEDs, with any image. Treat the
   contract layer as untested on hardware until the R1 bench checklist has been run and recorded.
 - The ESP32-S3 image has never been flashed.
