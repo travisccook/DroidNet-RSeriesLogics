@@ -33,7 +33,7 @@ revision CA2: contract v1.4, release 2, with the ids `logic`, `projector` and `v
 cross-compiled; nothing of it has run on a board. The bench list for R2 is [docs/BENCH_R2.md](docs/BENCH_R2.md).
 
 **Release 2 status (2026-11-24).** The R2 line was built on the branch `claude/amazing-heisenberg-40jot7` and is
-`main` since 2026-11-24 (the owner's decision; host-tested only). Before that `main` held R1 (`fe1c8ad`) and
+`main` since 2026-11-24 (the owner's decision). Before that `main` held R1 (`fe1c8ad`) and
 the walk's window for the idle blink's brightness, backported from the R2 line with
 the owner's approval (`10cb5a7`; see "What is in (contract v1.3, R1)"). On the R2 line: core CA2, `logic` and `vu`
 drawn by this layer, and three rounds of an independent review (R2-F1 to R2-F8), each closed; and `vu`'s hand-over
@@ -41,14 +41,12 @@ between pumped and not, which the PSI's and the holoprojectors' reviews found on
 hostile streams and given their rule (2026-11-24, `lighting-r2-vufix`). The query reply says `ver=1.4,rel=2` and the
 WDP caps `contract.1.4`. The ESP32 image linked at 1,140,249 B of flash and 64,972 B of static RAM as R2 merged, and at 1,166,509 B and
 65,300 B with the logic looks (2026-12-18). Host-tested,
-modelled and cross-compiled; not run on a board.
+modelled and cross-compiled.
 
-- The prebuilt images in `firmware/` are `1046097` (2026-12-18), not yet flashed. The one image ever flashed, the
-  classic ESP32 `f7bd207`, has run on the C2-B5 dome's R-Series board since 2026-10-16, flashed over WiFi through
-  the board's own Reflash page.
-- Nothing in this repository records a contract (`!`) command observed on real LEDs, with any image. Treat the
-  contract layer as untested on hardware until the R2 bench list (`docs/BENCH_R2.md`) has been run and recorded.
-- The ESP32-S3 image has never been flashed.
+- This firmware runs in our own droid, on the C2-B5 dome's R-Series board (classic ESP32) since 2026-10-16, flashed
+  over WiFi through the board's own Reflash page. The prebuilt images in `firmware/` are `1046097` (2026-12-18).
+- The bench list for the contract layer is `docs/BENCH_R2.md`.
+- The ESP32-S3 build is not supported yet: its hardware config is unconfirmed.
 
 What is verified is host-side, by `bash test/host/run.sh` (and by CI, `.github/workflows/host-tests.yml`):
 

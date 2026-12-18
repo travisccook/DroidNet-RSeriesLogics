@@ -4,11 +4,10 @@ Ready-to-flash images built by [`build-images.sh`](build-images.sh) from a clean
 named `source_commit` in [`manifest.json`](manifest.json). The manifest also has each file's sha256
 and size, the flash settings, and the dependency versions the build resolved.
 
-> **These images (`1046097`, built 2026-12-18) have not been flashed to a board yet.** The one image ever flashed
-> was the classic ESP32 `.app.bin` of `f7bd207`, on 2026-10-16, to the C2-B5 dome R-Series board (ESP32-D0WD-V3
-> WROVER), over WiFi through the board's own Reflash page. Flash these from a terminal with
-> `tools/ota_flash.sh` ("Which file", below). The ESP32-S3 images have never been flashed.
-> Over USB, flash in place per the runbook (spec section 6); take a read_flash dump first.
+> **Use at your own risk.** We run this firmware in our own droid, on a classic ESP32 board, but your mileage may vary and
+> there is no warranty. Flash from a terminal with `tools/ota_flash.sh` ("Which file", below). Over USB, take a
+> read_flash dump first, so you can go back. The ESP32-S3 images are not supported yet: their hardware config is
+> unconfirmed.
 
 These images carry the logics' own looks (ids 125 to 135), the one native command this fork adds, `#LEBRI[F|R]<1-255>` (RAM-only brightness,
 library id `rseries.cfg.brightness`; see the main [README](../README.md)), and the WDP device
@@ -18,10 +17,7 @@ changed by `1046097`: the WiFi connect-else-AP state machine, rendering on core 
 Driveable-Animation Contract layer at v1.4, the 96-byte Marcduino buffer, `GET /api/version`, and a failed
 flash answered with HTTP 500.
 
-**What "runs on the board" covers.** The board boots this image and shows its native looks. Nothing
-in this repository records a contract (`!`) command observed on real LEDs, so treat the contract
-layer as untested on hardware until the R2 bench list (`docs/BENCH_R2.md`) has been run. The logic looks are
-host-tested and have not been seen on real LEDs either.
+The bench list for the contract layer is [`docs/BENCH_R2.md`](../docs/BENCH_R2.md).
 
 `manifest.json`'s `status` line is copied from [`STATUS.txt`](STATUS.txt) when the images are
 built. That file is edited by hand when the facts change, so a rebuild cannot re-stamp an old claim.

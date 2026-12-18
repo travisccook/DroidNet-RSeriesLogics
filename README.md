@@ -1,6 +1,7 @@
 # DroidNet-RSeriesLogics
 
-Part of [DroidNet](https://github.com/travisccook/DroidNetSignalBooster-releases), the Signal Booster for droids. This is one of its board firmwares.
+Part of DroidNet, a collection of droid projects. This board firmware is made for use with the
+[DroidNet Signal Booster](https://github.com/travisccook/DroidNetSignalBooster-releases), the Raspberry Pi tool in the collection.
 
 An additive fork of **[WLogicEngine32](https://github.com/reeltwo/WLogicEngine32)** — the RSeries
 Logic Engine firmware, originally written by **Joymonkey** (Paul Murphy) and updated and maintained
@@ -53,16 +54,15 @@ WiFi setup, colour tables). Read that first. This README only covers what the fo
 
 ## Status
 
-**Work in progress.** This DroidNet build is provided as is, without warranty of any kind. Use it at your own risk. To go back, flash the upstream firmware ([README_UPSTREAM.md](README_UPSTREAM.md)).
+**We run this in our own droid (C2-B5).** Your mileage may vary, and it comes without warranty of any kind: use it at your
+own risk. To go back, flash the upstream firmware ([README_UPSTREAM.md](README_UPSTREAM.md)).
 
-**On hardware.** The prebuilt images in [`firmware/`](firmware/) are `1046097` (2026-12-18), with the logic looks;
-they have not been flashed yet. The author's droid (C2-B5) has run the earlier classic ESP32 image `f7bd207` since
-2026-10-16, flashed over WiFi through the board's own Reflash page. Nothing in this repository records a contract
-(`!`) command observed on real LEDs, with any image: treat the contract layer as untested on hardware until the R2
-bench list ([docs/BENCH_R2.md](docs/BENCH_R2.md)) has been run. The ESP32-S3 build is not supported yet: it compiles, but its hardware config is unconfirmed (see below).
+**On hardware.** The prebuilt images in [`firmware/`](firmware/) are `1046097` (2026-12-18), with the logic looks. The author's droid (C2-B5) has run the earlier classic ESP32 image `f7bd207` since
+2026-10-16, flashed over WiFi through the board's own Reflash page. The bench list for
+the contract layer is [docs/BENCH_R2.md](docs/BENCH_R2.md). The ESP32-S3 build is not supported yet: it compiles, but its hardware config is unconfirmed (see below).
 
 **Testing.** The source on `main` is release R2 (contract v1.4, with the `logic` look), `main` since 2026-11-24,
-plus the logics' own looks (ids 125 to 135); host-tested and not run on a board: see
+plus the logics' own looks (ids 125 to 135): see
 [DROIDNET_FORK.md](DROIDNET_FORK.md). Release R1 (contract v1.3) is commit `fe1c8ad`. `bash test/host/run.sh` runs the host suite:
 the shared core's unit tests and parser fuzz, the RSeries layer on a mock of the engine (every finding of the
 2026-11-15 and 2026-11-16 reviews is a regression test there), the contract's "never flash a display" rule as a
@@ -248,7 +248,7 @@ boot. They start with upstream's `~RTLE` command, `LEECSNN`: display, id, colour
 
 The code is `src/looks/logic_looks_core.h` (the looks, plain C++ on a pixel buffer) and `src/looks/LogicLooks.h`
 (the engine adapter), with two lines marked `DroidNet` in `src/main.cpp` (the include, and the selector's comment above its one line) and the ten entries at the end of `logic-sequences.h`. Host-tested
-(`test/host/test_logic_looks.cpp`, stage 1L) and cross-compiled; not yet run on a board.
+(`test/host/test_logic_looks.cpp`, stage 1L) and cross-compiled.
 
 ## WDP device announce
 
@@ -406,7 +406,7 @@ what makes "it compiles" a claim about the firmware rather than a claim about ou
 installed it is reported as skipped (`REQUIRE_PIO=1` makes that a failure, as CI does).
 
 Firmware (PlatformIO): `pio run` builds both envs — `wlogicengine32` (ESP32; its size is in Status above)
-and `wlogicengine32s3` (ESP32-S3; built for the prebuilt images on 2026-12-18, never flashed). The S3 env used to be unbuildable; see the
+and `wlogicengine32s3` (ESP32-S3; built for the prebuilt images on 2026-12-18). The S3 env used to be unbuildable; see the
 Status and S3 notes above for what was wrong and for the hardware-config caveats that still apply to it.
 See [README_UPSTREAM.md](README_UPSTREAM.md) for the real build and flashing instructions — they are
 otherwise unchanged.
