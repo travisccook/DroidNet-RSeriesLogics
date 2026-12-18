@@ -57,19 +57,19 @@ WiFi setup, colour tables). Read that first. This README only covers what the fo
 
 **On hardware.** The prebuilt images in [`firmware/`](firmware/) are `1046097` (2026-12-18), with the logic looks;
 they have not been flashed yet. The author's droid (C2-B5) has run the earlier classic ESP32 image `f7bd207` since
-2026-10-16, flashed over WiFi through the board's own Reflash page. Nothing in this repository records a contract (`!`) command observed on real LEDs, with any
-image: treat the contract layer as untested on hardware until the R1 bench checklist has been run. The ESP32-S3
-build is not supported yet: it compiles, but its hardware config is unconfirmed (see below).
+2026-10-16, flashed over WiFi through the board's own Reflash page. Nothing in this repository records a contract
+(`!`) command observed on real LEDs, with any image: treat the contract layer as untested on hardware until the R2
+bench list ([docs/BENCH_R2.md](docs/BENCH_R2.md)) has been run. The ESP32-S3 build is not supported yet: it compiles, but its hardware config is unconfirmed (see below).
 
-**Testing.** The source on `main` is contract v1.3 (release R1). The branch `claude/amazing-heisenberg-40jot7` is
-release R2 (contract v1.4, with the `logic` look), host-tested and not run on a board: see
-[DROIDNET_FORK.md](DROIDNET_FORK.md). `bash test/host/run.sh` runs the host suite:
+**Testing.** The source on `main` is release R2 (contract v1.4, with the `logic` look), `main` since 2026-11-24,
+plus the logics' own looks (ids 125 to 135); host-tested and not run on a board: see
+[DROIDNET_FORK.md](DROIDNET_FORK.md). Release R1 (contract v1.3) is commit `fe1c8ad`. `bash test/host/run.sh` runs the host suite:
 the shared core's unit tests and parser fuzz, the RSeries layer on a mock of the engine (every finding of the
 2026-11-15 and 2026-11-16 reviews is a regression test there), the contract's "never flash a display" rule as a
 property of hostile and random line streams measured on the rendered pixels, the Serial1 reader, the frame
 fixtures Cantina Studio's preview is checked against, and, with PlatformIO installed, the real ESP32
 cross-compile. CI runs the same on every push. At this source state
-`pio run -e wlogicengine32` links at **1,136,881 B of flash (57.8%)** and 64,948 B of SRAM (19.8%). A link is not
+`pio run -e wlogicengine32` links at **1,166,509 B of flash (59.3%)** and 65,300 B of SRAM (19.9%) (2026-12-18). A link is not
 a run.
 
 This used to say the code had never been compiled for the ESP32 at all, and that was the honest
@@ -269,8 +269,8 @@ announce, `docs/WDP_DEVICE_ANNOUNCE.md` in greghulette/Wireless_Communication_Bo
 - **`fw` is the build's commit:** `git rev-parse --short=7 HEAD` when it was built
   (`scripts/pre_extra.py`), the same sha the prebuilt images in `firmware/` are named by. It gets
   `-dirty` when the tree had changes outside `firmware/`, and is `unknown` when git could not say.
-  The line is 104 bytes with a clean commit, 110 with `-dirty`. `contract.1.3` is the contract version the
-  firmware speaks; R2's firmware (the branch `claude/amazing-heisenberg-40jot7`) says `contract.1.4`.
+  The line is 104 bytes with a clean commit, 110 with `-dirty`. `contract.1.4` is the contract version the
+  firmware on `main` (R2) speaks; R1's firmware said `contract.1.3`.
 - **It never blocks.** `mainLoop()` writes only as much of the line as the UART reports room for
   (`availableForWrite()`, 128 bytes on an idle port), so a whole line normally goes in one write.
 - The WCB consumes the line and never forwards it, so no other board sees it. `?WDP,DA` on the WCB
@@ -406,7 +406,7 @@ what makes "it compiles" a claim about the firmware rather than a claim about ou
 installed it is reported as skipped (`REQUIRE_PIO=1` makes that a failure, as CI does).
 
 Firmware (PlatformIO): `pio run` builds both envs — `wlogicengine32` (ESP32; its size is in Status above)
-and `wlogicengine32s3` (ESP32-S3; not rebuilt since contract v1.3). The S3 env used to be unbuildable; see the
+and `wlogicengine32s3` (ESP32-S3; built for the prebuilt images on 2026-12-18, never flashed). The S3 env used to be unbuildable; see the
 Status and S3 notes above for what was wrong and for the hardware-config caveats that still apply to it.
 See [README_UPSTREAM.md](README_UPSTREAM.md) for the real build and flashing instructions — they are
 otherwise unchanged.

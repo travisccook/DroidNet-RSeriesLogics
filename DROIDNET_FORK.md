@@ -25,7 +25,8 @@ accents, a host-seeded beat clock, and autonomous board-side section playback â€
 
 ## Status
 
-**Contract v1.3, release R1, in source. Not on hardware.** On the R2 line (`lighting-r2`), the shared core is at
+**Contract v1.4, release R2, on `main` since 2026-11-24. Not on hardware.** Release R1 (contract v1.3) is
+`fe1c8ad`. On the R2 line (`lighting-r2`), the shared core is at
 revision CA2: contract v1.4, release 2, with the ids `logic`, `projector` and `vu` (see "Core revision CA2" in
 [docs/CHANGING_THE_CORE.md](docs/CHANGING_THE_CORE.md)). This fork's layer draws `logic` and `vu` itself (Task F2,
 "What is in (contract v1.4, R2)" below) and `projector` as `sparkle`, as v1.4's table has it. Host-tested and
@@ -38,14 +39,15 @@ the owner's approval (`10cb5a7`; see "What is in (contract v1.3, R1)"). On the R
 drawn by this layer, and three rounds of an independent review (R2-F1 to R2-F8), each closed; and `vu`'s hand-over
 between pumped and not, which the PSI's and the holoprojectors' reviews found on their boards, checked here under
 hostile streams and given their rule (2026-11-24, `lighting-r2-vufix`). The query reply says `ver=1.4,rel=2` and the
-WDP caps `contract.1.4`. The ESP32 image links at 1,140,249 B of flash and 64,972 B of static RAM. Host-tested,
+WDP caps `contract.1.4`. The ESP32 image linked at 1,140,249 B of flash and 64,972 B of static RAM as R2 merged, and at 1,166,509 B and
+65,300 B with the logic looks (2026-12-18). Host-tested,
 modelled and cross-compiled; not run on a board.
 
 - The prebuilt images in `firmware/` are `1046097` (2026-12-18), not yet flashed. The one image ever flashed, the
   classic ESP32 `f7bd207`, has run on the C2-B5 dome's R-Series board since 2026-10-16, flashed over WiFi through
   the board's own Reflash page.
 - Nothing in this repository records a contract (`!`) command observed on real LEDs, with any image. Treat the
-  contract layer as untested on hardware until the R1 bench checklist has been run and recorded.
+  contract layer as untested on hardware until the R2 bench list (`docs/BENCH_R2.md`) has been run and recorded.
 - The ESP32-S3 image has never been flashed.
 
 What is verified is host-side, by `bash test/host/run.sh` (and by CI, `.github/workflows/host-tests.yml`):

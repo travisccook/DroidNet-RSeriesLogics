@@ -20,7 +20,7 @@ flash answered with HTTP 500.
 
 **What "runs on the board" covers.** The board boots this image and shows its native looks. Nothing
 in this repository records a contract (`!`) command observed on real LEDs, so treat the contract
-layer as untested on hardware until the R1 bench checklist has been run. The logic looks are
+layer as untested on hardware until the R2 bench list (`docs/BENCH_R2.md`) has been run. The logic looks are
 host-tested and have not been seen on real LEDs either.
 
 `manifest.json`'s `status` line is copied from [`STATUS.txt`](STATUS.txt) when the images are
