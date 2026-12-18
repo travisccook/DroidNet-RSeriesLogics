@@ -52,9 +52,17 @@ for sib in "$PSI_DIR" "$FLTHY_DIR"; do
 done
 
 # The Magic Panel fork (DroidNet-PDMagicPanelESP32) holds the core only: its tests are its own
-# (test/host/test_contract.cpp), on its own host stubs. Optional: skipped when there is no checkout.
-PANEL_DIR="${PANEL_DIR:-$here/../droidnet-pdmagicpanelesp32}"
-[ -d "$PANEL_DIR" ] || PANEL_DIR="$here/../DroidNet-PDMagicPanelESP32"
+# (test/host/test_contract.cpp), on its own host stubs. Optional: skipped when there is no checkout beside this one.
+# A PANEL_DIR that is set must exist: a mistyped path fails, it is never taken for "no panel".
+if [ -n "${PANEL_DIR:-}" ]; then
+  if [ ! -d "$PANEL_DIR" ]; then
+    echo "FAILED: PANEL_DIR=$PANEL_DIR is not a directory"
+    exit 1
+  fi
+else
+  PANEL_DIR="$here/../droidnet-pdmagicpanelesp32"
+  [ -d "$PANEL_DIR" ] || PANEL_DIR="$here/../DroidNet-PDMagicPanelESP32"
+fi
 core="src/contract/contract_core.h"
 if [ -d "$PANEL_DIR" ]; then
   if [ "$mode" = "--push" ]; then
