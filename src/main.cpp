@@ -467,6 +467,10 @@ LogicEffect CustomLogicEffectSelector(unsigned selectSequence)
     {
         return LogicEffect(sCustomLogicEffects[selectSequence-100]);
     }
+    // DroidNet: upstream's LogicEffectDefaultSelector() checks '>' where it needs '>=', so 25 (one past PULSE) read
+    // past its table and jumped to garbage. Ids it doesn't have go to the normal look, as its own check intends.
+    if (selectSequence > LogicEngineDefaults::PULSE && selectSequence != LogicEngineDefaults::RANDOM)
+        selectSequence = LogicEngineDefaults::NORMAL;
     return LogicEffectDefaultSelector(selectSequence);
 }
 // DroidNet: the engine calls its effect selector at the frame it STARTS a newly selected

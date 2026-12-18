@@ -383,7 +383,9 @@ int main() {
       const SeqEntry& e = kWebList[n - 10 + k];
       CHECK(!strcmp(e.name, kNames[k]) && !strcmp(e.val, kVals[k]), "web list end %d: %s = %s", k, e.name, e.val);
     }
-    CHECK(n > 11 && !strcmp(kWebList[n - 11].val, "COLORWHEEL"), "web list: upstream's entries keep their places");
+    CHECK(n > 13 && !strcmp(kWebList[n - 13].val, "COLORWHEEL"), "web list: upstream's entries keep their places");
+    CHECK(n > 13 && !strcmp(kWebList[n - 12].val, "PSICOLORWIPE") && !strcmp(kWebList[n - 11].val, "PULSE"),
+          "web list: upstream's 23 and 24 follow them");
   }
   testAdapter();
 

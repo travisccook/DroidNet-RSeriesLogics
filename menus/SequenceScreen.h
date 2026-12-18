@@ -16,7 +16,7 @@ static const char* sSequenceMenu[] = {
     "Fire",
     "Plasma",
     "Fractal",
-    "Fade And\nScroll"
+    "Fade And\nScroll",   // DroidNet: the comma upstream left out, which made this and Color Wheel one item
     "Color Wheel"
 };
 
