@@ -201,6 +201,55 @@ Its DroidNet command library id is `rseries.cfg.brightness` (board `droidnet-rse
 `src/native/NativeBrightness.h` (the action and the controller capture) and five marked lines in
 `src/main.cpp`. It does not touch the contract layer, effect 106 or the contract `B` verb.
 
+## The logics' own looks: ids 125 to 135
+
+Ten looks of this fork's own, the same ideas as the PSI Pro fork's ESP32 looks (DroidNet-PSIPro) and numbered after
+them: logic id = 100 + the PSI's mode, so `0T35` on the PSIs and `~RTLE11350000` on the front logics are the same
+boot. They start with upstream's `~RTLE` command, `LEECSNN`: display, id, colour, speed, seconds.
+
+```text
+~RTLE1<id><C><S><NN>   front logics   e.g. ~RTLE11350000  boot
+~RTLE2<id><C><S><NN>   rear logics    e.g. ~RTLE21330000  stars
+```
+
+| Id | Look | How long |
+| --- | --- | --- |
+| 125 | **Heartbeat**: a double thump about 70 times a minute, spreading out from the centre (red unless a colour is given) | Until the next command |
+| 126 | **Breathe**: the whole display fading slowly up and down, every 4.5 s | Until the next command |
+| 127 | **Rain**: drops falling down the front's columns; a data stream running along the rear's rows | Until the next command |
+| 128 | **Glitch**: the display hit by bursts of corruption (torn rows, noise, dropouts, bands) | 4 s, then the default look |
+| 129 | **Ripple**: rings spreading from random points | Until the next command |
+| 131 | **Scanner**: a beam sweeping back and forth with a short trail, lighting blips as it passes | Until the next command |
+| 132 | **Warp**: streaks racing out from the centre faster and faster, a white flash, then a fade | 5.5 s, then the default look |
+| 133 | **Stars**: twinkling stars, and now and then a shooting star | Until the next command |
+| 134 | **Brownout**: flicker, a sag into dim amber with LEDs dropping out, near-dark, a halting recovery | 5 s, then the default look |
+| 135 | **Boot**: each LED in turn, a white bar, red, green, blue, then the display's colours | 4.6 s, then the default look |
+
+- **One display a line.** An id of 100 or more needs its display digit: the engine reads a 9-character `LE`
+  command's first digit as the display, so one line cannot start both. Send `~RTLE1…` and `~RTLE2…`.
+- **Colour** (`C`): 0 is the stock front and rear colours, blue and white on the front, green and yellow on the rear; 1 to 9
+  are upstream's colours (red, orange, yellow, green, cyan, blue, purple, magenta, pink). Boot's colour test and the
+  brownout's amber stay as they are.
+- **Speed** (`S`): 0 and 5 are both the normal pace; from 1 (fastest) to 9 (slowest) lower is faster. It changes the
+  looks that run until the next command; the four events keep the PSI's timing, so a stored command that starts the PSIs and both logics
+  plays as one moment.
+- **Seconds** (`NN`): the engine ends any look after them. An event given more than its own length repeats (glitch,
+  brownout), cruises before it fades (warp) or holds its colours (boot) until then. Given less, it is cut short: boot
+  and brownout stop where they are, and warp under 4 s never reaches its flash and starts fading 1.6 s before the end.
+- **Brightness.** They follow the owner's brightness like the stock looks (the web page, the trimpot, `#LEBRI`), so a
+  full-white frame draws no more than the stock white at that brightness. A show never dims them, since a show never
+  picks them.
+- **Flashing.** Glitch changes its frame 12 to 25 times a second during a burst, and the brownout flickers; both are
+  short events, but worth knowing before using them near people sensitive to flashing light.
+- **Not contract looks.** A show never picks them (they are not on the allow-list); a button pressed during a show is
+  the contract's usual take-over. The web page's sequence list has them at its end.
+- Sending the running look's own command again changes nothing (the engine compares the whole value); change a digit,
+  or send it after the look has ended.
+
+The code is `src/looks/logic_looks_core.h` (the looks, plain C++ on a pixel buffer) and `src/looks/LogicLooks.h`
+(the engine adapter), with two lines marked `DroidNet` in `src/main.cpp` (the include, and the selector's comment above its one line) and the ten entries at the end of `logic-sequences.h`. Host-tested
+(`test/host/test_logic_looks.cpp`, stage 1L) and cross-compiled; not yet run on a board.
+
 ## WDP device announce
 
 The board tells the WCB it is wired to what it is. Greg Hulette's WCB firmware (7.0.1) learns what
@@ -281,6 +330,8 @@ None of that is upstream's, and none of it is part of the contract layer. It is 
 | `src/main.cpp` (native brightness) | One `#include` and the controller capture around `FLD_init()` and `RLD_init()`, each line marked `DroidNet native brightness`. |
 | `src/wdp/wdp_announce_core.h` | The WDP announce line and its schedule. Pure C++, byte-identical across the three DroidNet board forks. |
 | `src/wdp/wdp_fork.h` | This board's WDP identity, the Serial1 adapter, and the write path for the `Q` reply. |
+| `src/looks/logic_looks_core.h`, `src/looks/LogicLooks.h` | The logics' own looks, ids 125-135: the looks in plain C++, and their adapter to the engine. Not part of the contract layer. |
+| `src/main.cpp`, `logic-sequences.h` (looks) | The adapter's `#include` and its two lines in `CustomLogicEffectSelector`, and the ten looks at the end of the web page's list, each marked `DroidNet`. |
 | `src/main.cpp` (WDP announce) | One `#include`, `wdpForkInit()` after `Serial1.begin()`, `wdpForkTick()` in `mainLoop()`. |
 | `scripts/pre_extra.py` (WDP announce) | Defines `WDP_FW`, the build's commit. |
 | `DROIDNET_FORK.md`, `docs/CHANGING_THE_CORE.md`, this README | Fork docs. |

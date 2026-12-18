@@ -442,6 +442,7 @@ enum
 #include "effects/MeatBallsEffect.h"
 #include "effects/PlasmaEffect.h"
 #include "effects/ColorWheel.h"
+#include "looks/LogicLooks.h"           // DroidNet logic looks: ids 125-135 (fork-owned)
 #include "contract/ContractLogics.h"   // DroidNet Driveable-Animation Contract (fork-owned)
 #include "contract/ContractSerial.h"   // DroidNet: the Serial1 reader (drains every pass; fork-owned)
 ContractSerial marcduinoSerial(player);
@@ -458,6 +459,9 @@ LogicEffect CustomLogicEffectSelector(unsigned selectSequence)
         LogicEffectColorWheel,
         ContractRender          // id 106 — DroidNet contract single-dispatch renderer
     };
+    // DroidNet logic looks: ids 125-135, the PSI's looks numbered 100 + its mode (src/looks/LogicLooks.h).
+    if (LogicEffect look = logicLookEffect(selectSequence))
+        return look;
     // NOTE: '<' not '<=' — the original '<=' read one slot past the array (latent OOB).
     if (selectSequence >= 100 && selectSequence-100 < SizeOfArray(sCustomLogicEffects))
     {

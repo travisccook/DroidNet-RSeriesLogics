@@ -16,6 +16,7 @@
 #   1b. wifi_connect_core.h FSM unit tests
 #   1c. wdp_announce_core.h WDP device announce unit tests (shared with the PSI and Flthy forks)
 #   1d. wdp_fork.h: this fork's real WDP identity builds its line, and the Serial1 adapter
+#   1L. the logics' own looks, ids 125-135 (src/looks/), on every display size, also built as C++11
 #   1e. the generated parity vectors (vectors/contract_vectors.json) match the core
 #   2. ContractLogics.h firmware-layer type-check against a mock of the engine API
 #   2b. the 2026-11-15 review findings as behaviour tests (known defects marked)
@@ -93,6 +94,12 @@ stage 1c "wdp_announce_core WDP device announce unit tests" "$CXX" -std=c++11 -W
 # ("<sha>-dirty") and with any fw up to the WCB's 27-char limit, and drives wdpForkTick()
 # against a mock port. -std=c++11: the ESP32 core builds with gnu++11.
 stage 1d "wdp_fork RSeries WDP identity + Serial1 adapter" "$CXX" -std=c++11 -Wall -Wextra -Werror -O0 test_wdp_fork.cpp
+# Fork-local. The logics' own looks, ids 125-135 (src/looks/): every look on the front and on every rear size, its
+# timing, colours, speed, its own behaviour, weeks of running, and the engine adapter. LOGIC_LOOKS_DUMP=<dir> writes
+# filmstrips. Sanitized: the looks index buffers by display size.
+stage 1L "the logics' own looks, ids 125-135 (ASan/UBSan)" "$SANCXX" -std=c++17 -Wall -Wextra -Werror -O1 $SAN test_logic_looks.cpp
+# The same tests built as C++11 (the ESP32 core builds with gnu++11), without the sanitizers.
+stage 1L11 "the logics' own looks as C++11" "$CXX" -std=c++11 -Wall -Wextra -Werror -O1 test_logic_looks.cpp
 # The parity vectors: gen_contract_vectors.cpp runs the REAL contract_core.h and prints every fx /
 # beat-clock / envelope vector as JSON. The committed copy (vectors/contract_vectors.json) is what
 # the Studio preview's JS mirror is tested against, so a change to the math that does not
