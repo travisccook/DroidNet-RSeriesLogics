@@ -364,6 +364,9 @@ repeat line counts: they were stale within a week every time it did.
 
 ## Building and testing
 
+To flash a board over WiFi from a terminal: `bash tools/ota_flash.sh <board-host-or-ip> <image>.app.bin` (it
+checks the board took the image and came back on its commit; `firmware/README.md`, "Which file").
+
 ```sh
 bash test/host/run.sh                 # every stage; ends with the stages that ran and the ones skipped
 ONLY="1 1f 4" bash test/host/run.sh   # just those stages

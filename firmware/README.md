@@ -45,6 +45,20 @@ the Booster also blanks otadata at `0xE000`, so app0 boots even on a board that 
 SD-updated. It needs the `min_spiffs` partition table (nvs `0x9000`, otadata `0xE000`, app0
 `0x10000`, app1 `0x1F0000`, spiffs `0x3D0000`): check that in the read_flash dump before flashing.
 
+**Over WiFi, from the command line.** A board on WiFi takes the same `.app.bin` from a terminal:
+
+```bash
+bash tools/ota_flash.sh <board-host-or-ip> firmware/DroidNet-RSeriesLogics-esp32-<sha>.app.bin
+```
+
+It refuses a `.merged.bin`, sends the image to the board's own updater (`/upload/firmware`, what the Reflash page
+at `http://<board-ip>/firmware` does), stops with an error if the board refuses it, then waits for the reboot and
+checks `GET /api/version` reports the image's commit. Exit 0 is flashed and confirmed, 1 refused or failed, 2
+flashed but not confirmed. Builds from 2026-12-18 on answer a failed flash with HTTP 500 and have `/api/version`;
+the script also understands the older builds' `200 FAIL`. It keeps NVS like the Flash tab, but the board's updater
+writes the other app slot and boots it, so a later USB flash of an `.app.bin` needs the Flash tab's otadata reset as
+above. PlatformIO's network upload (espota) is not switched on in this firmware: use this script.
+
 **The merged image (`.merged.bin`) is for recovery only.** It writes bootloader, partition table,
 boot_app0 and app from `0x0`, and its NVS region (`0x9000-0xDFFF`) is all `0xFF`, so flashing it
 **erases NVS**: the display types, WiFi, and the Marcduino baud and pass-through are reset. A wrong

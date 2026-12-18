@@ -574,7 +574,7 @@ a line (README, "The logics' own looks"). Not part of the contract: not on the a
 - `src/main.cpp`: the include after the effects, and `logicLookEffect()` asked first in `CustomLogicEffectSelector`,
   ahead of the table (the ids don't overlap, so the order is only for reading). `logic-sequences.h`: the ten at the end of the list, so
   the web page's saved positions keep their meaning.
-- With them the ESP32 image links at 1,166,261 B of flash and 65,228 B of static RAM (2026-12-18); each look's
+- With them the ESP32 image links at 1,166,509 B of flash and 65,300 B of static RAM (2026-12-18); each look's
   state and frame (about 4 KB) is on the heap only while it runs.
 - Host checks: `test/host/test_logic_looks.cpp` (stage 1L, sanitized) on the front's 8 by 10 and the rear's 16, 24
   and 28 by 4 and 32 by 8; `LOGIC_LOOKS_DUMP=<dir>` writes a filmstrip of each look. Stage 1L11 builds the same tests as C++11, as the
@@ -615,6 +615,8 @@ state change and no reply: there is no clamp, and 0 is never applied.
 | `scripts/core-sync.sh` | fork | Compares, and copies, the shared files across the sibling fork checkouts. |
 | `test/host/catalog_example_lines.tsv` | fork | Snapshot of every command-library example line, for `prefix_guard.cpp`. Regenerate with `refresh_catalog_examples.py <library checkout>`. |
 | `src/main.cpp` | upstream | Fork edits, each marked `DroidNet`: the contract includes and `ContractRender` in the effect table; `ContractSerial` as the Serial1 reader and a 1024-byte receive buffer; the WiFi receiver's line width, `contractWifiLine()` and its contract dispatch; one effect selector per display, reporting to `contractEngineLatched()`; `contractSetup()`, `contractTick()` and the `Q` reply write in `mainLoop()`; the `#LEBRI` include and controller capture; the WDP init and tick; the logic looks' include and selector lines; a one-character fix to a latent off-by-one in `CustomLogicEffectSelector`; ids above upstream's 24 (but 99, random) sent to the normal look before `LogicEffectDefaultSelector()`, whose own `>` check let 25 read past its table. |
+| `WebPages.h` | upstream | `/upload/firmware` answers a failed flash with HTTP 500 (it was 200 `FAIL`, which `curl --fail` could not see), and `GET /api/version` reports the build (`{"fw":"<WDP_FW>","build":"<FIRMWARE_FILENAME>"}`). |
+| `tools/ota_flash.sh` | ours | Flash a board over WiFi from the command line and confirm it came back on the image's commit (`firmware/README.md`). |
 | `menus/SequenceScreen.h` | upstream | The comma upstream left out after "Fade And Scroll", which joined it and "Color Wheel" into one menu item. |
 | `logic-sequences.h` | upstream | Upstream's PSI Color Wipe (23) and Pulse (24), which its list left out, then the ten logic looks. Appended, so the web page's saved positions keep their meaning. |
 | `lib/Reeltwo` | upstream | **Do not edit.** The contract plugs in through the public `seq >= 100` `CustomLogicEffectSelector` hook. The two `wifi/` headers carry pre-existing C2B5 modifications and an LGPL §2(b) notice. |

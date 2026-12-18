@@ -1096,6 +1096,20 @@ WPage pages[] = {
         out.print("\r\n");
     }),
     
+    // DroidNet: the build this board runs, for tools/ota_flash.sh to confirm an update ({"fw":"<sha>","build":"..."})
+    WAPI("/api/version", [](Print& out, String queryString) {
+        out.print("HTTP/1.0 200 OK\r\n");
+        out.print("Content-Type: application/json\r\n");
+        out.print("Cache-Control: no-cache\r\n");
+        out.print("Connection: close\r\n");
+        out.print("\r\n");
+        out.print("{\"fw\":\"" WDP_FW "\",\"build\":\"");
+    #ifdef FIRMWARE_FILENAME
+        out.print(FIRMWARE_FILENAME);
+    #endif
+        out.print("\"}");
+    }),
+
     // Debug test endpoint
     WAPI("/api/test", [](Print& out, String queryString) {
         Serial.println("[API_TEST] /api/test endpoint hit");
@@ -1120,7 +1134,7 @@ WPage pages[] = {
             [](Client& client)
             {
                 if (Update.hasError())
-                    client.println("HTTP/1.0 200 FAIL");
+                    client.println("HTTP/1.0 500 FAIL");   // DroidNet: was 200, so `curl --fail` could not see a failed flash
                 else
                     client.println("HTTP/1.0 200 OK");
                 client.println("Content-type:text/html");
