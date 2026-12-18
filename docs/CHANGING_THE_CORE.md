@@ -10,6 +10,11 @@ listed in `test/host/core-files.txt`:
 
 **RSeries is where they are edited.** A copy in the PSI or Flthy fork is never edited by hand.
 
+The Magic Panel fork (`DroidNet-PDMagicPanelESP32`, class M since core CA2.1) holds `src/contract/contract_core.h`
+only, with its own `CORE_PIN`; its tests are its own (`test/host/test_contract.cpp`). `scripts/core-sync.sh` checks
+and pushes it too when its checkout is beside this one (`PANEL_DIR`). After a push, run `bash test/host/run.sh`
+there as well.
+
 ## The procedure
 
 1. Edit the shared file in this repository only.

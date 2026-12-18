@@ -51,6 +51,27 @@ for sib in "$PSI_DIR" "$FLTHY_DIR"; do
   fi
 done
 
+# The Magic Panel fork (DroidNet-PDMagicPanelESP32) holds the core only: its tests are its own
+# (test/host/test_contract.cpp), on its own host stubs. Optional: skipped when there is no checkout.
+PANEL_DIR="${PANEL_DIR:-$here/../droidnet-pdmagicpanelesp32}"
+[ -d "$PANEL_DIR" ] || PANEL_DIR="$here/../DroidNet-PDMagicPanelESP32"
+core="src/contract/contract_core.h"
+if [ -d "$PANEL_DIR" ]; then
+  if [ "$mode" = "--push" ]; then
+    mkdir -p "$PANEL_DIR/src/contract"
+    cp "$here/$core" "$PANEL_DIR/$core"
+    echo "$pin" > "$PANEL_DIR/src/contract/CORE_PIN"
+    echo "pushed the core to $(basename "$PANEL_DIR") (CORE_PIN $pin)"
+  elif ! cmp -s "$here/$core" "$PANEL_DIR/$core"; then
+    echo "DRIFT: $core differs in $(basename "$PANEL_DIR")"
+    bad=1
+  else
+    echo "$(basename "$PANEL_DIR"): CORE_PIN $(cat "$PANEL_DIR/src/contract/CORE_PIN" 2>/dev/null || echo none); RSeries core is at $pin"
+  fi
+else
+  echo "no Magic Panel checkout (PANEL_DIR): skipped"
+fi
+
 vec="$here/test/host/vectors/contract_vectors.json"
 studio="$STUDIO_DIR/web/studio/src/__tests__/fixtures/contract-vectors.json"
 if [ "$mode" = "--push" ] && [ -d "$STUDIO_DIR" ]; then
